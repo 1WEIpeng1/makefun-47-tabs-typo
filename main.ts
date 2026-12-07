@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "After 47 tabs, I concluded the typo was not in the code but in spelling itself, so I have filed a correction with the English language.";
+  "After 47 tabs, I concluded the typo was not in the code but in spelling itself, so I have filed a bug report against the English language.";
 
 // Gate from the competition: 1-200 characters. Guard keeps a safety margin
 // under the cap.
@@ -27,6 +27,15 @@ function main(): void {
   // copy fails loudly instead of reaching the judge.
   if (!line.endsWith(".")) {
     throw new Error("line must end on a complete sentence");
+  }
+  // The joke only works if the premise stays in the line: 47 tabs, one
+  // typo, and the escalation target (the English language). A future edit
+  // that drops one of them must fail loudly here.
+  const required = ["47", "typo", "English"];
+  for (const subject of required) {
+    if (!line.includes(subject)) {
+      throw new Error(`line is missing required subject: ${subject}`);
+    }
   }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
